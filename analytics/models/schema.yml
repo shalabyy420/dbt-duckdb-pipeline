@@ -1,0 +1,80 @@
+models:
+  - name: job_postings
+    description: >
+      Staging model for job postings. Selects relevant columns
+      from the raw job postings source and excludes records
+      containing errors.
+    
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    
+    columns:
+      - name: job_id
+        description: Unique identifier for each job posting.
+
+      - name: job_title
+        description: Title or position of the advertised job.
+
+      - name: company_name
+        description: Name of the company offering the job.
+
+      - name: job_location
+        description: Geographic location of the job.
+
+      - name: job_via
+        description: Platform or source through which the job was found.
+
+      - name: job_schedule_type
+        description: Employment schedule or contract type.
+
+      - name: job_work_from_home
+        description: Indicates whether the job allows remote work.
+
+      - name: search_date
+        description: Date when the job posting was collected or searched.
+
+      - name: search_term
+        description: Search keyword used to find the job posting.
+
+  - name: jobs_per_month
+    description: >
+      Aggregates job postings by month and job search role.
+      Calculates the total number of postings for each role
+      in each month.
+    
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    
+    columns:
+      - name: month
+        description: >
+          Month in which the job postings were collected,
+          truncated to the beginning of the month.
+
+      - name: role
+        description: Search term representing the job role.
+
+      - name: postings
+        description: Total number of job postings for each role per month.
+
+  - name: top_locations
+    description: >
+      Aggregates job postings by location and returns
+      the first 10 locations in alphabetical order,
+      along with the total number of postings in each location.
+
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+
+    columns:
+      - name: job_location
+        description: Geographic location associated with the job postings.
+
+      - name: postings
+        description: Total number of job postings for each location.
