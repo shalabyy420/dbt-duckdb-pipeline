@@ -22,7 +22,7 @@ models:
 
       - name: job_location
         description: Geographic location of the job.
-
+       
       - name: job_via
         description: Platform or source through which the job was found.
 
